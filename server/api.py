@@ -47,6 +47,7 @@ from starlette.concurrency import run_in_threadpool
 from deepseek.auth import SESSION_MAX_AGE, LoginRequired, get_session
 from deepseek.client import DeepSeekClient, Reply
 
+from . import __version__
 from .config import (
     CONVERSATION_MAX_ENTRIES,
     CONVERSATION_REUSE,
@@ -466,7 +467,9 @@ async def lifespan(app: FastAPI):
             thread.join(timeout=5)
 
 
-app = FastAPI(title="DeepSeek OpenAI-compatible API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(
+    title="DeepSeek OpenAI-compatible API", version=__version__, lifespan=lifespan
+)
 install_rate_limit(app, RateLimiter(limit=RATE_LIMIT_PER_MINUTE, window=60.0))
 
 

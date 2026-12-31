@@ -25,7 +25,7 @@ Start the server first in another terminal: `python app.py`
 | [05_server_stream.py](05_server_stream.py) | Streaming over Server-Sent Events |
 | [06_server_openai_sdk.py](06_server_openai_sdk.py) | The official `openai` SDK (`pip install openai`) |
 
-The server limits requests per client IP (default 30/min, set via
+The server limits requests per client IP (default 10/min, set via
 `RATE_LIMIT_PER_MINUTE`); over the limit you get HTTP `429` with a `Retry-After`
 header.
 

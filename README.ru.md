@@ -49,6 +49,7 @@
 - [Ограничения и важные нюансы](#ограничения-и-важные-нюансы)
 - [Обслуживание и troubleshooting](#обслуживание-и-troubleshooting)
 - [Структура проекта](#структура-проекта)
+- [История версий](#история-версий)
 - [Безопасность](#безопасность)
 - [Лицензия](#лицензия)
 
@@ -329,7 +330,7 @@ curl http://localhost:8000/v1/chat/completions \
 Нестандартные поля (вне схемы OpenAI) передаются через `extra_body`:
 `thinking` (DeepThink), `search` (веб-поиск), `conversation_id` (продолжить
 диалог; при resume модель игнорируется). Лимит — `RATE_LIMIT_PER_MINUTE`
-(по умолчанию 30/мин на IP), `/healthz` не считается.
+(по умолчанию 10/мин на IP), `/healthz` не считается.
 
 ---
 
@@ -817,13 +818,21 @@ PORT=8080 python app.py
 | --- | --- |
 | `app.py` | Точка входа — запускает сервер |
 | `deepseek/` | Ядро: `DeepSeekClient`, вход (`auth.py`), HTTP-драйвер (`client.py`), PoW (`pow.py`) |
-| `server/` | FastAPI OpenAI-совместимый сервер (`api.py`, `config.py`, `openai_format.py` — парсер tool calls, `ratelimit.py`, `schemas.py`) |
+| `server/` | FastAPI OpenAI-совместимый сервер (`api.py`, `config.py`, `openai_format.py` — парсер tool calls, `conversations.py`, `safety.py`, `ratelimit.py`, `schemas.py`) |
 | `.opencode/plugin/` | Плагин дисциплины инструментов для opencode |
 | `examples/` | Запускаемые примеры (прямой Python и через сервер) |
 | `session/` | Сохранённая сессия (cookies + токен), **git-ignored** |
 | `logs/` | Логи launchd-сервиса, **git-ignored** |
 | `.env.example` | Шаблон конфигурации |
 | `requirements.txt` | Python-зависимости |
+| `CHANGELOG.md` | История релизов |
+
+---
+
+## История версий
+
+См. [CHANGELOG.md](CHANGELOG.md). Текущая версия хранится в
+`server/__init__.py` (`__version__`) и передаётся в метаданные FastAPI.
 
 ---
 

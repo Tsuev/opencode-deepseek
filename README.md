@@ -47,6 +47,7 @@ payment**.
 - [Limitations and important caveats](#limitations-and-important-caveats)
 - [Maintenance and troubleshooting](#maintenance-and-troubleshooting)
 - [Project structure](#project-structure)
+- [Changelog](#changelog)
 - [Security](#security)
 - [License](#license)
 
@@ -96,8 +97,8 @@ python3 --version && node --version && opencode --version
 
 # 1. Clone the project
 mkdir -p ~/projects && cd ~/projects
-git clone https://github.com/sums001/Deepseek-API.git
-cd Deepseek-API
+git clone https://github.com/Tsuev/opencode-deepseek.git
+cd opencode-deepseek
 
 # 2. Virtual environment
 python3 -m venv venv
@@ -132,8 +133,8 @@ curl http://127.0.0.1:8000/v1/models
 python --version; node --version; opencode --version
 
 mkdir $HOME\projects; cd $HOME\projects
-git clone https://github.com/sums001/Deepseek-API.git
-cd Deepseek-API
+git clone https://github.com/Tsuev/opencode-deepseek.git
+cd opencode-deepseek
 
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -164,8 +165,8 @@ The contents of `opencode.json` and `.opencode/agent/*.md` are in the
 ### 1. Clone
 
 ```bash
-git clone https://github.com/sums001/Deepseek-API.git
-cd Deepseek-API
+git clone https://github.com/Tsuev/opencode-deepseek.git
+cd opencode-deepseek
 ```
 
 ### 2. Virtual environment
@@ -328,7 +329,7 @@ curl http://localhost:8000/v1/chat/completions \
 Non-standard fields (outside the OpenAI schema) are passed via `extra_body`:
 `thinking` (DeepThink), `search` (web search), `conversation_id` (continue a
 conversation; on resume the model is ignored). The limit is
-`RATE_LIMIT_PER_MINUTE` (30/min per IP by default); `/healthz` is not counted.
+`RATE_LIMIT_PER_MINUTE` (10/min per IP by default); `/healthz` is not counted.
 
 ---
 
@@ -769,13 +770,21 @@ Restart opencode — the config is not reloaded on the fly.
 | --- | --- |
 | `app.py` | Entry point — starts the server |
 | `deepseek/` | Core: `DeepSeekClient`, login (`auth.py`), HTTP driver (`client.py`), PoW (`pow.py`) |
-| `server/` | FastAPI OpenAI-compatible server (`api.py`, `config.py`, `openai_format.py` — tool-call parser, `ratelimit.py`, `schemas.py`) |
+| `server/` | FastAPI OpenAI-compatible server (`api.py`, `config.py`, `openai_format.py` — tool-call parser, `conversations.py`, `safety.py`, `ratelimit.py`, `schemas.py`) |
 | `.opencode/plugin/` | Tool-discipline plugin for opencode |
 | `examples/` | Runnable examples (direct Python and through the server) |
 | `session/` | Saved session (cookies + token), **git-ignored** |
 | `logs/` | launchd service logs, **git-ignored** |
 | `.env.example` | Config template |
 | `requirements.txt` | Python dependencies |
+| `CHANGELOG.md` | Release history |
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md). The current version is tracked in
+`server/__init__.py` (`__version__`) and exposed in the FastAPI metadata.
 
 ---
 
